@@ -22,58 +22,47 @@ const Navbar = () => {
         <div className="flex justify-between h-16 items-center">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="flex items-center">
+            <a href="#home" className="flex items-center">
               <span className="text-2xl font-bold bg-gradient-to-r from-saas-orange to-amber-500 bg-clip-text text-transparent">
                 BusFlow
               </span>
-            </Link>
+            </a>
           </div>
 
           {/* Desktop menu */}
           <div className="hidden md:block">
             <div className="flex items-center space-x-4">
-              <Link
-                to="/"
-                className={`px-3 py-2 text-sm font-medium transition-colors ${
-                  isActive("/")
-                    ? "text-saas-orange"
-                    : "text-white hover:text-saas-orange"
-                }`}
+              <a
+                href="#home"
+                className="px-3 py-2 text-sm font-medium transition-colors text-white hover:text-saas-orange"
               >
                 Home
-              </Link>
-              <Link
-                to="/#features"
-                className={`px-3 py-2 text-sm font-medium transition-colors ${
-                  isActive("/features")
-                    ? "text-saas-orange"
-                    : "text-white hover:text-saas-orange"
-                }`}
+              </a>
+              <a
+                href="#features"
+                className="px-3 py-2 text-sm font-medium transition-colors text-white hover:text-saas-orange"
               >
                 Features
-              </Link>
-              <Link
-                to="/#contact"
-                className={`px-3 py-2 text-sm font-medium transition-colors ${
-                  isActive("/contact")
-                    ? "text-saas-orange"
-                    : "text-white hover:text-saas-orange"
-                }`}
+              </a>
+              <a
+                href="#contact"
+                className="px-3 py-2 text-sm font-medium transition-colors text-white hover:text-saas-orange"
               >
                 Contact Us
-              </Link>
+              </a>
             </div>
           </div>
 
           {/* CTA Button (hidden) */}
           <div className="hidden md:block invisible">
-            <Link
-              to="https://codescandy.com/"
+            <a
+              href="https://codescandy.com/"
               target="_blank"
               className="btn-primary w-full"
+              rel="noopener noreferrer"
             >
               Get Template
-            </Link>
+            </a>
           </div>
 
           {/* Mobile menu button */}
@@ -96,39 +85,27 @@ const Navbar = () => {
       {isOpen && (
         <div className="md:hidden bg-saas-darkGray">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            <Link
-              to="/"
-              className={`block px-3 py-2 text-base font-medium ${
-                isActive("/")
-                  ? "text-saas-orange"
-                  : "text-white hover:text-saas-orange"
-              }`}
+            <a
+              href="#home"
+              className="block px-3 py-2 text-base font-medium text-white hover:text-saas-orange"
               onClick={() => setIsOpen(false)}
             >
               Home
-            </Link>
-            <Link
-              to="/features"
-              className={`block px-3 py-2 text-base font-medium ${
-                isActive("/features")
-                  ? "text-saas-orange"
-                  : "text-white hover:text-saas-orange"
-              }`}
+            </a>
+            <a
+              href="#features"
+              className="block px-3 py-2 text-base font-medium text-white hover:text-saas-orange"
               onClick={() => setIsOpen(false)}
             >
               Features
-            </Link>
-            <Link
-              to="/contact"
-              className={`block px-3 py-2 text-base font-medium ${
-                isActive("/contact")
-                  ? "text-saas-orange"
-                  : "text-white hover:text-saas-orange"
-              }`}
+            </a>
+            <a
+              href="#contact"
+              className="block px-3 py-2 text-base font-medium text-white hover:text-saas-orange"
               onClick={() => setIsOpen(false)}
             >
               Contact Us
-            </Link>
+            </a>
           </div>
         </div>
       )}
